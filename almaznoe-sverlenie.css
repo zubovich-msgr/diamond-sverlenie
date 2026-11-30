@@ -1,0 +1,304 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap");
+
+.asv {
+  --asv-ink: #0B1B2E;
+  --asv-ink-2: #2A3A4E;
+  --asv-muted: #4F5B6B;
+  --asv-line: #D5DEE8;
+  --asv-ice: #EAF2F9;
+  --asv-paper: #F6F8FA;
+  --asv-accent: #0B5FC1;
+  --asv-accent-dark: #08468F;
+  --asv-dark: #0B1B2E;
+  --asv-dark-2: #1D3350;
+  --asv-on-dark: #F2F6FA;
+  --asv-on-dark-accent: #9CC3F0;
+  --asv-warn-bg: #FFF3C4;
+  --asv-warn-ink: #6B4E00;
+  --asv-warn-text: #2B2200;
+  --asv-radius: 4px;
+  --asv-font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --asv-font-head: "Playfair Display", Georgia, "Times New Roman", serif;
+  --asv-font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 0 104px;
+  background: #FFFFFF;
+  color: var(--asv-ink);
+  font-family: var(--asv-font-body);
+  font-size: 18px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* локальный сброс (низкая специфичность, чтобы классы ниже всегда побеждали) */
+.asv *, .asv *::before, .asv *::after { box-sizing: border-box; }
+.asv :where(h1, h2, h3, p, ul, ol, li, dl, dt, dd, figure, figcaption, blockquote) { margin: 0; padding: 0; }
+.asv :where(ul, ol) { list-style: none; }
+.asv svg { display: block; flex: 0 0 auto; }
+.asv b { font-weight: 700; }
+
+.asv a { color: var(--asv-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.asv a:hover { color: var(--asv-accent-dark); }
+.asv a:focus-visible, .asv summary:focus-visible { outline: 2px solid var(--asv-accent); outline-offset: 3px; }
+
+/* ---------- Колонки ---------- */
+.asv-col { max-width: 720px; margin: 0 auto; padding: 0 28px; }
+.asv-wide { padding: 0 28px; }
+.asv-col p { margin-bottom: 20px; }
+.asv-mono { font-family: var(--asv-font-mono); font-weight: 600; white-space: nowrap; }
+.asv-accent { color: var(--asv-accent); }
+.asv-label {
+  font-family: var(--asv-font-mono); font-size: 12px; font-weight: 600; line-height: 1.4;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--asv-accent);
+}
+.asv-label--muted { color: var(--asv-muted); }
+
+/* ---------- Шапка статьи ---------- */
+.asv-hero {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 56px; align-items: center; padding: 64px 28px 56px;
+}
+.asv-kicker {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 26px;
+  font-family: var(--asv-font-mono); font-size: 13px; font-weight: 600; line-height: 1.3;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--asv-accent);
+}
+.asv-kicker__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--asv-accent); }
+.asv-hero__title {
+  font-family: var(--asv-font-head); font-weight: 700;
+  font-size: clamp(34px, 4.6vw, 62px); line-height: 1.05; letter-spacing: -.015em;
+  color: var(--asv-ink); margin-bottom: 28px;
+}
+.asv-hero__subtitle { font-size: 20px; line-height: 1.6; color: var(--asv-ink-2); margin-bottom: 22px; }
+.asv-hero__meta { font-family: var(--asv-font-mono); font-size: 13px; line-height: 1.4; color: var(--asv-muted); }
+.asv-hero__art {
+  background: var(--asv-ice); border-radius: var(--asv-radius);
+  aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.asv-hero__art svg { width: 100%; max-width: 440px; height: auto; }
+
+/* ---------- Ключевые цифры ---------- */
+.asv-keys {
+  margin: 0 28px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  border-top: 2px solid var(--asv-ink); border-bottom: 1px solid var(--asv-line);
+}
+.asv-key { padding: 24px; }
+.asv-key:first-child { padding-left: 0; }
+.asv-key + .asv-key { border-left: 1px solid var(--asv-line); }
+.asv-key__value { font-family: var(--asv-font-mono); font-size: 30px; font-weight: 600; line-height: 1.1; }
+.asv-key__value small { font-size: 15px; }
+.asv-key__label { font-size: 14px; line-height: 1.45; color: var(--asv-muted); margin-top: 8px; }
+
+/* ---------- Вводный абзац и оглавление ---------- */
+.asv-intro { padding-top: 48px; }
+.asv .asv-lead { font-size: 21px; line-height: 1.7; }
+.asv-toc {
+  margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  column-gap: 32px; border-bottom: 1px solid var(--asv-line);
+}
+.asv .asv-toc a {
+  display: flex; gap: 14px; align-items: baseline; padding: 14px 0;
+  border-top: 1px solid var(--asv-line); color: var(--asv-ink); text-decoration: none; font-size: 16px; line-height: 1.4;
+}
+.asv .asv-toc a:hover { color: var(--asv-accent); }
+.asv-toc a span { font-family: var(--asv-font-mono); font-size: 13px; color: var(--asv-accent); }
+
+/* ---------- Главы ---------- */
+.asv-chap { padding-top: 88px; scroll-margin-top: 16px; }
+.asv-chap__no {
+  border-top: 2px solid var(--asv-ink); padding-top: 18px; margin-bottom: 28px;
+  font-family: var(--asv-font-mono); font-size: 13px; font-weight: 600; line-height: 1.4;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--asv-accent);
+}
+.asv-h2 {
+  font-family: var(--asv-font-head); font-weight: 700;
+  font-size: 40px; line-height: 1.12; letter-spacing: -.01em; color: var(--asv-ink); margin-bottom: 24px;
+}
+.asv-h3 { font-size: 20px; font-weight: 600; line-height: 1.35; color: var(--asv-ink); margin: 44px 0 16px; }
+.asv-h3--first { margin-top: 8px; }
+.asv-h3--wide { max-width: 664px; }
+.asv-tag { font-family: var(--asv-font-mono); font-size: 14px; color: var(--asv-accent); }
+
+/* Сверление / бурение */
+.asv-pair {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  border-top: 1px solid var(--asv-line); border-bottom: 1px solid var(--asv-line); margin: 28px 0 8px;
+}
+.asv-pair__item { padding: 24px 24px 24px 0; }
+.asv-pair__item + .asv-pair__item { padding: 24px 0 24px 24px; border-left: 1px solid var(--asv-line); }
+.asv-pair__title { font-family: var(--asv-font-head); font-size: 26px; font-weight: 700; line-height: 1.2; margin-bottom: 6px; }
+.asv-pair__tag { font-family: var(--asv-font-mono); font-size: 13px; color: var(--asv-accent); margin-bottom: 12px; }
+.asv .asv-pair__item p { font-size: 16px; line-height: 1.65; margin: 0; }
+
+/* Определение */
+.asv-def { background: var(--asv-ice); border-radius: var(--asv-radius); padding: 28px 32px; margin-bottom: 28px; }
+.asv-def .asv-label { margin-bottom: 10px; }
+.asv-def blockquote { font-family: var(--asv-font-head); font-size: 24px; line-height: 1.45; font-style: italic; font-weight: 500; }
+
+/* ---------- Таблицы ---------- */
+.asv-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.asv-table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 15px; line-height: 1.55; }
+.asv-table th {
+  text-align: left; font-weight: 600; font-size: 13px; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--asv-muted); padding: 0 18px 12px 0; border: 0; border-bottom: 2px solid var(--asv-ink);
+  vertical-align: bottom; background: none;
+}
+.asv-table td { padding: 16px 18px 16px 0; border: 0; border-bottom: 1px solid var(--asv-line); vertical-align: top; background: none; }
+.asv-table td:first-child { font-weight: 600; width: 24%; }
+.asv-table th.asv-hl { color: var(--asv-accent); }
+.asv-table .asv-col-sm { width: 18%; }
+.asv .asv-after-table { margin-top: 28px; }
+
+/* ---------- Ручные / станина ---------- */
+.asv-machines { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.asv-machine { border: 1px solid var(--asv-line); border-radius: var(--asv-radius); padding: 28px; }
+.asv-machine__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+.asv-machine__title { font-family: var(--asv-font-head); font-size: 24px; font-weight: 700; line-height: 1.25; }
+.asv-pill { font-family: var(--asv-font-mono); font-size: 13px; line-height: 1.3; background: var(--asv-ice); color: var(--asv-accent-dark); padding: 4px 10px; border-radius: 999px; }
+.asv-machine p { font-size: 16px; line-height: 1.7; }
+.asv-machine--dark { background: var(--asv-dark); border-color: var(--asv-dark); color: var(--asv-on-dark); }
+.asv-machine--dark .asv-pill { background: var(--asv-dark-2); color: #CFE0F2; }
+
+/* ---------- Крепление ---------- */
+.asv-mounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); border-top: 2px solid var(--asv-ink); }
+.asv-mount { padding: 28px; border-bottom: 1px solid var(--asv-line); }
+.asv-mount:first-child { padding-left: 0; }
+.asv-mount + .asv-mount { border-left: 1px solid var(--asv-line); }
+.asv-mount:last-child { padding-right: 0; }
+.asv-mount__no { font-family: var(--asv-font-mono); font-size: 13px; color: var(--asv-muted); margin: 16px 0 6px; }
+.asv-mount__title { font-family: var(--asv-font-head); font-size: 23px; font-weight: 700; line-height: 1.25; margin-bottom: 10px; }
+.asv-mount__for { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--asv-accent-dark); margin-bottom: 12px; }
+.asv-mount p { font-size: 15px; line-height: 1.7; }
+
+/* Важно */
+.asv-important { background: var(--asv-warn-bg); border-radius: var(--asv-radius); padding: 26px 30px; margin-top: 32px; }
+.asv-important__head {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 10px; color: var(--asv-warn-ink);
+  font-family: var(--asv-font-mono); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+}
+.asv .asv-important p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--asv-warn-text); }
+
+/* Мокрое / сухое */
+.asv-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.asv-mode__head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.asv-mode__title { font-family: var(--asv-font-head); font-size: 22px; font-weight: 700; line-height: 1.25; }
+.asv .asv-mode p { margin: 0; font-size: 16px; line-height: 1.7; }
+
+/* ---------- Шкала диаметров ---------- */
+.asv-scale { margin: 24px 0 40px; background: var(--asv-paper); border-radius: var(--asv-radius); padding: 28px 28px 16px; }
+.asv-scale .asv-label { margin-bottom: 12px; }
+.asv-scale__box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.asv-scale__box svg { width: 100%; min-width: 720px; height: auto; }
+
+/* ---------- Сложные задачи ---------- */
+.asv-tasks { border-top: 1px solid var(--asv-line); }
+.asv-task { display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 28px 0; border-bottom: 1px solid var(--asv-line); }
+.asv-task__fig { flex: 0 0 150px; font-family: var(--asv-font-mono); font-size: 32px; font-weight: 600; line-height: 1; color: var(--asv-accent); }
+.asv-task__body { flex: 1 1 340px; }
+.asv-task__title { font-family: var(--asv-font-head); font-size: 22px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+.asv .asv-task p { margin: 0; font-size: 16px; line-height: 1.7; }
+
+/* ---------- Списки ---------- */
+.asv-list { margin-bottom: 20px; }
+.asv-list li { position: relative; padding: 14px 0 14px 34px; border-bottom: 1px solid var(--asv-line); font-size: 17px; line-height: 1.7; }
+.asv-list li:first-child { border-top: 1px solid var(--asv-line); }
+.asv-list li::before {
+  content: ""; position: absolute; left: 4px; top: 24px;
+  width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--asv-accent);
+}
+
+/* ---------- Согласование ---------- */
+.asv-cases { display: flex; flex-direction: column; gap: 16px; }
+.asv-case { border: 1px solid var(--asv-line); border-radius: var(--asv-radius); padding: 26px 28px; }
+.asv-case__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 20px; margin-bottom: 12px; }
+.asv-case__title { font-family: var(--asv-font-head); font-size: 22px; font-weight: 700; line-height: 1.3; }
+.asv-case__status { font-family: var(--asv-font-mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--asv-accent); }
+.asv-case__sub { font-size: 14px; line-height: 1.4; color: var(--asv-muted); margin-bottom: 10px; }
+.asv .asv-case p { margin: 0; font-size: 16px; line-height: 1.7; }
+.asv-case--dark { background: var(--asv-dark); border-color: var(--asv-dark); color: var(--asv-on-dark); }
+.asv-case--dark .asv-case__status { color: var(--asv-on-dark-accent); }
+
+.asv-proc { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 1px solid var(--asv-line); margin-top: 18px; }
+.asv-proc__item { padding: 14px 14px 0; }
+.asv-proc__item:first-child { padding-left: 0; }
+.asv-proc__item + .asv-proc__item { border-left: 1px solid var(--asv-line); }
+.asv-proc__value { font-family: var(--asv-font-mono); font-size: 20px; font-weight: 600; line-height: 1.3; }
+.asv-proc__label { font-size: 13px; line-height: 1.4; color: var(--asv-muted); }
+
+.asv-hours {
+  margin-top: 28px; padding: 22px 0; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center;
+  border-top: 2px solid var(--asv-ink); border-bottom: 1px solid var(--asv-line);
+}
+.asv-hours__value { font-family: var(--asv-font-mono); font-size: 26px; font-weight: 600; line-height: 1.2; }
+.asv-hours__text { flex: 1 1 280px; font-size: 15px; line-height: 1.6; }
+
+/* ---------- Формула цены ---------- */
+.asv-formula { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 24px 0 36px; }
+.asv-formula__part { flex: 1 1 170px; background: var(--asv-ice); border-radius: var(--asv-radius); padding: 20px; }
+.asv-formula__part--result { flex-basis: 150px; background: var(--asv-dark); color: #fff; }
+.asv-formula__hint { font-family: var(--asv-font-mono); font-size: 12px; line-height: 1.4; color: var(--asv-accent-dark); margin-bottom: 6px; }
+.asv-formula__part--result .asv-formula__hint { color: var(--asv-on-dark-accent); }
+.asv-formula__text { font-size: 18px; font-weight: 600; line-height: 1.35; }
+.asv-formula__op { font-family: var(--asv-font-head); font-size: 36px; line-height: 1; color: var(--asv-accent); }
+
+.asv-factors { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); column-gap: 32px; }
+.asv-factor { padding: 20px 0; border-top: 1px solid var(--asv-line); }
+.asv-factor__title { font-size: 17px; font-weight: 600; line-height: 1.4; margin-bottom: 6px; }
+.asv .asv-factor p { margin: 0; font-size: 15px; line-height: 1.65; }
+
+/* ---------- Справочник ---------- */
+.asv-ref { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); column-gap: 48px; border-top: 2px solid var(--asv-ink); }
+.asv-ref__row { padding: 20px 0; border-bottom: 1px solid var(--asv-line); }
+.asv-ref dt { font-size: 14px; line-height: 1.45; color: var(--asv-muted); margin-bottom: 6px; }
+.asv-ref dd { font-family: var(--asv-font-mono); font-size: 17px; font-weight: 500; line-height: 1.5; }
+
+/* ---------- FAQ ---------- */
+.asv-faq { border-top: 1px solid var(--asv-line); }
+.asv-faq__item { border-bottom: 1px solid var(--asv-line); }
+.asv-faq__item summary {
+  cursor: pointer; list-style: none; position: relative; padding: 24px 56px 24px 0;
+  font-family: var(--asv-font-head); font-size: 22px; font-weight: 600; line-height: 1.35;
+}
+.asv-faq__item summary::-webkit-details-marker { display: none; }
+.asv-faq__item summary::after {
+  content: ""; position: absolute; right: 6px; top: 26px; width: 28px; height: 28px; border-radius: 50%;
+  border: 1.5px solid var(--asv-accent);
+  background:
+    linear-gradient(var(--asv-accent), var(--asv-accent)) center / 12px 1.5px no-repeat,
+    linear-gradient(var(--asv-accent), var(--asv-accent)) center / 1.5px 12px no-repeat;
+}
+.asv-faq__item[open] summary::after { background: linear-gradient(var(--asv-accent), var(--asv-accent)) center / 12px 1.5px no-repeat; }
+.asv .asv-faq__item p { margin: 0 0 26px; font-size: 17px; line-height: 1.75; }
+
+/* ---------- Мобильные ---------- */
+@media (max-width: 720px) {
+  .asv { font-size: 17px; }
+  .asv-col, .asv-wide { padding-left: 18px; padding-right: 18px; }
+  .asv-hero { padding: 40px 18px 40px; gap: 32px; }
+  .asv-hero__subtitle { font-size: 18px; }
+  .asv-keys { margin: 0 18px; grid-template-columns: 1fr 1fr; }
+  .asv-key { padding: 18px 12px; }
+  .asv-key:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .asv-key:nth-child(n+3) { border-top: 1px solid var(--asv-line); }
+  .asv-key__value { font-size: 24px; }
+  .asv .asv-lead { font-size: 19px; }
+  .asv-chap { padding-top: 64px; }
+  .asv-h2 { font-size: 30px; }
+  .asv-pair__item, .asv-pair__item + .asv-pair__item { padding: 20px 0; border-left: 0; }
+  .asv-pair__item + .asv-pair__item { border-top: 1px solid var(--asv-line); }
+  .asv-mount, .asv-mount:first-child, .asv-mount:last-child { padding: 24px 0; }
+  .asv-mount + .asv-mount { border-left: 0; }
+  .asv-def { padding: 22px 20px; }
+  .asv-def blockquote { font-size: 20px; }
+  .asv-machine, .asv-case { padding: 22px 20px; }
+  .asv-important { padding: 22px 20px; }
+  .asv-scale { padding: 20px 16px 10px; }
+  .asv-task__fig { flex-basis: 100%; }
+  .asv-proc__item, .asv-proc__item:first-child { padding: 12px 0 0; }
+  .asv-proc__item + .asv-proc__item { border-left: 0; }
+  .asv-faq__item summary { font-size: 19px; }
+}
